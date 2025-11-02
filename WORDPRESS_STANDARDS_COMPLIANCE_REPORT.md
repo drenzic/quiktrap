@@ -44,7 +44,17 @@ define( 'NONCE_SALT',       'put your unique phrase here' );
 
 ### 2. Default Database Credentials ⚠️ CRITICAL
 
-**File:** `wp-config.php` (Lines 23-29)
+**How do I fix this?**
+
+Update your `wp-config.php` file (lines 23-29) to replace the placeholder database credentials with your actual database name, username, and password provided by your hosting provider. For example:
+
+```php
+define( 'DB_NAME', 'your_actual_database_name' );
+define( 'DB_USER', 'your_actual_database_username' );
+define( 'DB_PASSWORD', 'your_secure_database_password' );
+```
+
+Be sure to keep these values private and never share them publicly. This change will allow WordPress to connect to your database and function correctly.
 **Severity:** CRITICAL
 **Issue:** Database credentials are using placeholder values
 **Risk:** Site will not function, database connection failures

@@ -198,7 +198,7 @@ if ( !function_exists( 'ona_get_mailchimp_forms' ) ) {
      */
     function ona_get_mailchimp_forms(  $style = 'style-1'  ) {
         $form = '';
-        if ( function_exists( 'mc4wp' ) ) {
+        if ( function_exists( 'mc4wp_get_forms' ) ) {
             $forms = mc4wp_get_forms();
             $form_id = ( isset( $forms[0] ) ? $forms[0]->ID : 0 );
             switch ( $style ) {
