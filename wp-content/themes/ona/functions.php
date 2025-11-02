@@ -411,12 +411,13 @@ if ( ! function_exists( 'ona_kwiktrap_pilot_handler' ) ) {
 --------------------------------------------------------------*/
 if ( ! function_exists( 'ona_kwiktrap_form_messages' ) ) {
     function ona_kwiktrap_form_messages() {
-        if ( isset( $_GET['kwiktrap_success'] ) && $_GET['kwiktrap_success'] == '1' ) {
+        // Sanitize GET parameters to prevent XSS
+        if ( isset( $_GET['kwiktrap_success'] ) && '1' === sanitize_text_field( wp_unslash( $_GET['kwiktrap_success'] ) ) ) {
             echo '<div class="kwiktrap-message success" style="background: #10b981; color: white; padding: 1rem; text-align: center; border-radius: 8px; margin: 1rem 0;">Thank you! Your pilot request has been submitted successfully. We\'ll be in touch soon.</div>';
         }
         if ( isset( $_GET['kwiktrap_error'] ) ) {
-            $error = $_GET['kwiktrap_error'];
-            $message = $error == '1' ? 'Please fill in all required fields.' : 'There was an error sending your request. Please try again.';
+            $error = absint( $_GET['kwiktrap_error'] );
+            $message = ( 1 === $error ) ? 'Please fill in all required fields.' : 'There was an error sending your request. Please try again.';
             echo '<div class="kwiktrap-message error" style="background: #ef4444; color: white; padding: 1rem; text-align: center; border-radius: 8px; margin: 1rem 0;">' . esc_html( $message ) . '</div>';
         }
     }
