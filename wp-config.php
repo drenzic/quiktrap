@@ -48,14 +48,14 @@ define( 'DB_COLLATE', '' );
  *
  * @since 2.6.0
  */
-define( 'AUTH_KEY',         'put your unique phrase here' );
-define( 'SECURE_AUTH_KEY',  'put your unique phrase here' );
-define( 'LOGGED_IN_KEY',    'put your unique phrase here' );
-define( 'NONCE_KEY',        'put your unique phrase here' );
-define( 'AUTH_SALT',        'put your unique phrase here' );
-define( 'SECURE_AUTH_SALT', 'put your unique phrase here' );
-define( 'LOGGED_IN_SALT',   'put your unique phrase here' );
-define( 'NONCE_SALT',       'put your unique phrase here' );
+define( 'AUTH_KEY',         'r==LDWsii<2{R%:/|8Jo|6xoQd2R!E<b{6-WiFrzJ_*>3*EM+w?_&(+E|W0a0Xx#' );
+define( 'SECURE_AUTH_KEY',  'd-`IvTF3`+3Ki_D2cfCX~$p#/1k(6Q0V%I%Kwj|aD) Re4y(hvPrt58NZH7p|_Vd' );
+define( 'LOGGED_IN_KEY',    'orEIDV%z{5 hD^7bxf>Sl$YJ(qK&N%xldslqX{,nCim16Nk$[7t5ZSGOFV>$YCNv' );
+define( 'NONCE_KEY',        '68RKf;^L-~t>aT:@c1z+@3~s<*]FPp^Ved0=2Qm:9VWMv7#ce@|d9z+ENx-<pSAY' );
+define( 'AUTH_SALT',        '/I~/ycpg].rX~vZbMX}u<.DX&e|#iWL#-G-wwUm+a 8-ab>]ZP4D6]`Mh9VrWI2h' );
+define( 'SECURE_AUTH_SALT', 'oJ;$lKVG:v0BFz*h2zcdOxGjs@S-g+-*ukQ?L73 -6{k*Z>@|[Cq/9dy2-SJR-s3' );
+define( 'LOGGED_IN_SALT',   'p(@hc>p!;paq@+LGJ&]9FXu:|C6|L5f|{oV~XoCaPxZjrd@8<aF[G)5=tH{SUYs:' );
+define( 'NONCE_SALT',       'sBHe:=%w+G;dDFaRe-UBW[7J4Hm_b!k2x<CT=+Jy+.R L6u42hl3g7T)uiA<FF<K' );
 
 /**#@-*/
 

@@ -84,6 +84,7 @@ Your wp-config.php contains placeholder database credentials that prevent WordPr
 2. **Update wp-config.php lines 23-32:**
 
 ### Before (NON-FUNCTIONAL):
+
 ```php
 define( 'DB_NAME', 'database_name_here' );
 define( 'DB_USER', 'username_here' );
@@ -92,6 +93,7 @@ define( 'DB_HOST', 'localhost' );
 ```
 
 ### After (FUNCTIONAL):
+
 ```php
 define( 'DB_NAME', 'your_actual_database_name' );
 define( 'DB_USER', 'your_actual_username' );
