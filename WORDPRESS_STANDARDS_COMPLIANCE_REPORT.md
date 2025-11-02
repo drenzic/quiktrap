@@ -223,6 +223,7 @@ if ( !defined( 'ABSPATH' ) ) {
 ### Immediate Actions (Within 24 Hours)
 
 1. **Generate and Update Security Keys**
+
    ```bash
    Visit: https://api.wordpress.org/secret-key/1.1/salt/
    Copy the generated keys to wp-config.php
