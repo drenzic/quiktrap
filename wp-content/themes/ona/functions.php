@@ -71,7 +71,6 @@ require_once ONA_DIR . '/inc/tgmpa/tgm-plugin-activation.php';
 --------------------------------------------------------------*/
 if ( !function_exists( 'ona_setup' ) ) {
     function ona_setup() {
-        load_theme_textdomain( 'ona', get_template_directory() . '/languages' );
         add_theme_support( 'post-thumbnails' );
         set_post_thumbnail_size( 1170, 0 );
         add_theme_support( 'editor-styles' );
@@ -82,6 +81,17 @@ if ( !function_exists( 'ona_setup' ) ) {
     }
 
     add_action( 'after_setup_theme', 'ona_setup' );
+}
+
+/*--------------------------------------------------------------
+# Load Text Domain (WordPress 6.7+ compatibility)
+--------------------------------------------------------------*/
+if ( !function_exists( 'ona_load_textdomain' ) ) {
+    function ona_load_textdomain() {
+        load_theme_textdomain( 'ona', get_template_directory() . '/languages' );
+    }
+
+    add_action( 'init', 'ona_load_textdomain' );
 }
 /*--------------------------------------------------------------
 # Enqueue Styles
