@@ -18,6 +18,7 @@ This report provides a comprehensive review of your WordPress installation again
 ## 🔴 CRITICAL ISSUES (Must Fix Immediately)
 
 ### 1. Default Security Keys and Salts ⚠️ CRITICAL
+
 **File:** `wp-config.php` (Lines 51-58)
 **Severity:** CRITICAL SECURITY VULNERABILITY
 **Issue:** WordPress authentication keys and salts are using default placeholder values
@@ -42,6 +43,7 @@ define( 'NONCE_SALT',       'put your unique phrase here' );
 ---
 
 ### 2. Default Database Credentials ⚠️ CRITICAL
+
 **File:** `wp-config.php` (Lines 23-29)
 **Severity:** CRITICAL
 **Issue:** Database credentials are using placeholder values
@@ -62,6 +64,7 @@ define( 'DB_PASSWORD', 'password_here' );
 ## 🟡 HIGH PRIORITY ISSUES
 
 ### 3. Unescaped Output in Form Messages
+
 **File:** `wp-content/themes/ona/functions.php` (Lines 414-421)
 **Severity:** HIGH - XSS Vulnerability
 **Issue:** `$_GET` parameters used without proper escaping in conditional checks
@@ -94,6 +97,7 @@ if ( isset( $_GET['kwiktrap_error'] ) ) {
 ---
 
 ### 4. Missing Nonce Verification for Form Messages
+
 **File:** `wp-content/themes/ona/functions.php` (Lines 414-421)  
 **Severity:** MEDIUM
 **Issue:** Success/error messages displayed without verifying request authenticity
@@ -284,14 +288,17 @@ if ( !defined( 'ABSPATH' ) ) {
 ## 🎯 PRIORITY ACTION ITEMS
 
 ### Priority 1 (Critical - Fix Today)
+
 1. ❌ Update security keys and salts
 2. ❌ Update database credentials
 
 ### Priority 2 (High - Fix This Week)
+
 3. ⚠️ Add sanitization to $_GET parameters in form messages
 4. ⚠️ Add nonce verification to redirect parameters
 
 ### Priority 3 (Medium - Fix This Month)
+
 5. ✅ Code is otherwise compliant
 6. ✅ Continue good practices
 
@@ -302,6 +309,7 @@ if ( !defined( 'ABSPATH' ) ) {
 Your WordPress installation follows most WordPress coding standards and best practices. The custom theme code is well-structured and demonstrates good security practices in most areas. However, **CRITICAL security issues** with default configuration values must be addressed immediately.
 
 ### Summary of Required Changes:
+
 1. **CRITICAL:** Replace default security keys (5 minutes)
 2. **CRITICAL:** Update database credentials (2 minutes)
 3. **HIGH:** Add $_GET sanitization (10 minutes)
