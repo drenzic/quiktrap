@@ -1,0 +1,281 @@
+KWIKTRAP WORDPRESS APPLICATION - ARCHITECTURE DIAGRAM
+=====================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           END USER (Browser)                                │
+│                                                                              │
+│  Desktop / Tablet / Mobile - Responsive Design                              │
+└────────────────┬────────────────────────────────────────────────────────────┘
+                 │
+                 │ HTTP/HTTPS Request
+                 │
+┌────────────────▼────────────────────────────────────────────────────────────┐
+│                    WORDPRESS CORE BOOTSTRAP                                 │
+│                          (index.php)                                         │
+│                                                                              │
+│  1. Initialize WordPress                                                     │
+│  2. Load wp-config.php (Database, Auth Keys, Constants)                     │
+│  3. Connect to Database                                                     │
+│  4. Determine Template Route                                                │
+└────────────────┬────────────────────────────────────────────────────────────┘
+                 │
+                 ├─ Page URL?  ──┐
+                 │               │
+                 │          ┌────▼─────────────────────────────────┐
+                 │          │ Is it Kwiktrap page?                 │
+                 │          │        YES/NO?                       │
+                 │          └────┬─────────────────────────────────┘
+                 │               │
+                 │          YES  │  NO
+                 │               │
+    ┌────────────▼────────┐      │
+    │ USE CUSTOM TEMPLATE │      │
+    │ page-kwiktrap.php   │      │
+    │                     │      │
+    │ (Landing Page)      │      │    ┌─────────────────────────────┐
+    │                     │      └────▶│ USE DEFAULT BLOCK TEMPLATE  │
+    └────────┬────────────┘            │ templates/*.html            │
+             │                         └─────────────────────────────┘
+             │
+             │ Render Template
+             │
+    ┌────────▼──────────────────────────────────────────────────────┐
+    │        KWIKTRAP LANDING PAGE STRUCTURE                        │
+    │                                                               │
+    │  ┌─────────────────────────────────────────────────────────┐ │
+    │  │ Header Part (parts/header.html)                         │ │
+    │  │ - Navigation                                            │ │
+    │  │ - Logo                                                  │ │
+    │  └─────────────────────────────────────────────────────────┘ │
+    │                                                               │
+    │  ┌──────────────────────────────────────────────────────────┐│
+    │  │ MAIN CONTENT (page-kwiktrap.php)                        ││
+    │  │                                                          ││
+    │  │ ┌─── Section 1: Hero ──────────────────────────────────┐││
+    │  │ │ - Headline                                           │││
+    │  │ │ - Subheadline                                        │││
+    │  │ │ - CTAs (Request Pilot, See Product)                 │││
+    │  │ │ - Hero Image                                         │││
+    │  │ │ [Styled by kwiktrap.css lines 72-109]               │││
+    │  │ └────────────────────────────────────────────────────┘││
+    │  │                                                          ││
+    │  │ ┌─── Section 2: Value Proposition ───────────────────┐││
+    │  │ │ 4 Key Benefits Grid                                 │││
+    │  │ │ - Simple                                            │││
+    │  │ │ - Durable                                           │││
+    │  │ │ - Efficient                                         │││
+    │  │ │ - Crew-friendly                                     │││
+    │  │ └────────────────────────────────────────────────────┘││
+    │  │                                                          ││
+    │  │ ┌─── Section 3: How It Works ──────────────────────────┐││
+    │  │ │ 3-Step Process                                       │││
+    │  │ │ - Mount                                              │││
+    │  │ │ - Protect                                            │││
+    │  │ │ - Maintain                                           │││
+    │  │ │ Front/Side Diagram Images                            │││
+    │  │ └────────────────────────────────────────────────────┘││
+    │  │                                                          ││
+    │  │ ┌─── Section 4: Proof ─────────────────────────────────┐││
+    │  │ │ Municipal Retrofit Benefits                          │││
+    │  │ │ - Catch Basin Compatibility                          │││
+    │  │ │ - Carton Shipping (16 units)                         │││
+    │  │ │ - Field-Tested Installation                          │││
+    │  │ └────────────────────────────────────────────────────┘││
+    │  │                                                          ││
+    │  │ ┌─── Section 5: Pilot Request Form ────────────────────┐││
+    │  │ │                                                      │││
+    │  │ │ ┌─────────────────────────────────────────────────┐ ││
+    │  │ │ │ Form Handler Process:                           │ ││
+    │  │ │ │                                                 │ ││
+    │  │ │ │ 1. User fills form:                             │ ││
+    │  │ │ │    - Full name                                  │ ││
+    │  │ │ │    - Work email                                 │ ││
+    │  │ │ │    - City/Region                                │ ││
+    │  │ │ │    - Est. Basins                                │ ││
+    │  │ │ │    - Notes                                      │ ││
+    │  │ │ │                                                 │ ││
+    │  │ │ │ 2. Submit to admin-post.php                     │ ││
+    │  │ │ │    action=kwiktrap_pilot_request                │ ││
+    │  │ │ │                                                 │ ││
+    │  │ │ │ 3. Security Checks:                             │ ││
+    │  │ │ │    - Nonce verification                         │ ││
+    │  │ │ │    - Input sanitization                         │ ││
+    │  │ │ │                                                 │ ││
+    │  │ │ │ 4. Processing (functions.php:340-434):          │ ││
+    │  │ │ │    - Validate inputs                            │ ││
+    │  │ │ │    - Send email notification                    │ ││
+    │  │ │ │    - Insert into database                       │ ││
+    │  │ │ │                                                 │ ││
+    │  │ │ │ 5. Feedback:                                    │ ││
+    │  │ │ │    - Display success/error message              │ ││
+    │  │ │ │    - Redirect to page                           │ ││
+    │  │ │ └─────────────────────────────────────────────────┘ ││
+    │  │ └────────────────────────────────────────────────────┘││
+    │  │                                                          ││
+    │  │ Schema.org JSON-LD (SEO)                               ││
+    │  └──────────────────────────────────────────────────────────┘│
+    │                                                               │
+    │  ┌─────────────────────────────────────────────────────────┐ │
+    │  │ Footer Part (parts/footer.html)                         │ │
+    │  │ - Copyright                                             │ │
+    │  │ - Links                                                 │ │
+    │  └─────────────────────────────────────────────────────────┘ │
+    └───────────────┬──────────────────────────────────────────────┘
+                    │
+                    │ Load CSS & JS
+                    │
+    ┌───────────────▼──────────────────────────────────────────────┐
+    │          ASSET LOADING (Enqueued in functions.php)           │
+    │                                                               │
+    │  CSS:                                                        │
+    │  - assets/css/style.min.css           (Global theme)        │
+    │  - assets/css/blocks.min.css          (Block styles)        │
+    │  - assets/css/kwiktrap.css            (Landing page)        │
+    │  - assets/css/style-rtl.css           (RTL support)         │
+    │                                                               │
+    │  Fonts (WOFF Web Fonts):                                    │
+    │  - Gilda Display (headings)                                 │
+    │  - Nunito Sans (body)                                       │
+    │  - Bestermind (alt)                                         │
+    │  - System fonts (fallback)                                  │
+    │                                                               │
+    │  Images:                                                     │
+    │  /uploads/kwiktrap/                                          │
+    │  - kwiktrap-hero.jpg                  (1800x1200px)         │
+    │  - diagram-front.png                  (800x800px)           │
+    │  - diagram-side.png                   (800x800px)           │
+    │                                                               │
+    │  JavaScript:                                                 │
+    │  - Vanilla JS (no framework)                                │
+    │  - Form interactions                                         │
+    │  - Navigation                                                │
+    └───────────────┬──────────────────────────────────────────────┘
+                    │
+                    │ Render Complete HTML
+                    │
+    ┌───────────────▼──────────────────────────────────────────────┐
+    │          RESPONSIVE DESIGN APPLIED                           │
+    │                                                               │
+    │  - Mobile-first CSS                                         │
+    │  - Clamp() for fluid typography                             │
+    │  - Flexible grid layouts                                    │
+    │  - Media queries for breakpoints                            │
+    │  - Touch-friendly buttons (mobile)                          │
+    └───────────────┬──────────────────────────────────────────────┘
+                    │
+                    │ HTTP Response
+                    │
+┌───────────────────▼────────────────────────────────────────────────┐
+│                  BROWSER RENDERS PAGE                              │
+│                                                                     │
+│  User sees:                                                        │
+│  - Responsive landing page                                        │
+│  - Hero with images                                               │
+│  - Value propositions                                             │
+│  - How-it-works section                                           │
+│  - Pilot request form                                             │
+└────────────────────────────────────────────────────────────────────┘
+
+
+DATABASE FLOW (Separate Process)
+═════════════════════════════════
+
+Form Submission
+       │
+       ▼
+Database Connection (wp-config.php)
+│
+├─ DB_NAME: "Quicktrap"
+├─ DB_USER: "blackstonebc"
+├─ DB_HOST: "localhost"
+│
+       ▼
+wp_kwiktrap_pilots Table
+│
+├─ id (AUTO_INCREMENT)
+├─ name (varchar 255)
+├─ email (varchar 255)
+├─ city (varchar 255)
+├─ basins (int)
+├─ notes (text)
+└─ submitted_at (datetime)
+       │
+       ▼
+Email Sent to Admin
+(wp_mail via SMTP/PHPmail)
+       │
+       ▼
+User Redirected with Message
+
+
+FILE DEPENDENCY MAP
+═══════════════════
+
+index.php (Entry)
+    │
+    ├─ wp-blog-header.php
+    │  └─ wp-load.php
+    │     └─ wp-config.php (Database, Constants)
+    │        └─ wp-settings.php (Core initialization)
+    │
+    └─ Theme Routing (WordPress internally)
+       │
+       ├─ page-kwiktrap.php (If Kwiktrap page)
+       │  ├─ get_header() → parts/header.html
+       │  ├─ Main content (sections 1-5)
+       │  ├─ get_footer() → parts/footer.html
+       │  └─ Schema.org JSON-LD
+       │
+       └─ functions.php (Theme initialization)
+          ├─ ona_setup() - Theme support
+          ├─ ona_styles() - Enqueue CSS
+          ├─ ona_kwiktrap_pilot_handler() - Form processing
+          ├─ ona_kwiktrap_form_messages() - Feedback
+          └─ Admin hooks
+
+theme.json (Configuration)
+   ├─ Color palette
+   ├─ Typography
+   ├─ Spacing
+   ├─ Layout
+   └─ Block settings
+
+CSS Cascade:
+style.min.css
+  + blocks.min.css
+  + kwiktrap.css
+  = Final styles
+
+
+SECURITY FLOW
+═════════════
+
+Form Input
+    │
+    ├─ wp_nonce_field() - Create nonce in form
+    ├─ wp_verify_nonce() - Verify on submission
+    │
+    ├─ sanitize_text_field() - Clean text inputs
+    ├─ absint() - Clean numeric inputs
+    ├─ wp_unslash() - Remove slashes
+    │
+    ├─ Prepared SQL statements (WPDB)
+    │
+    ├─ esc_url() - Escape URLs in output
+    ├─ esc_html() - Escape HTML in output
+    │
+    └─ SSL (FORCE_SSL_ADMIN = true)
+
+
+DEPLOYMENT ENVIRONMENT
+══════════════════════
+
+Server: WP.com Staging
+URL: https://quicktrapca.wpcomstaging.com
+Database: localhost
+PHP Version: 5.6+ (likely 7.4+)
+WordPress: 6.7+
+Theme: Ona v1.23.2
+Status: Production-ready
+Branch: feature/remake-with-react-tailwind-shadcn-x27-claude
+
