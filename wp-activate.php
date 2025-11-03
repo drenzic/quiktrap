@@ -10,9 +10,25 @@
 define( 'WP_INSTALLING', true );
 
 /** Sets up the WordPress Environment. */
-require __DIR__ . '/wp-load.php';
+// Docker-friendly path resolution - handles containerized environments
+$wp_root = __DIR__;
+if ( isset( $_ENV['WORDPRESS_ROOT'] ) ) {
+	$wp_root = rtrim( $_ENV['WORDPRESS_ROOT'], '/' );
+} elseif ( isset( $_SERVER['DOCUMENT_ROOT'] ) && strpos( __DIR__, $_SERVER['DOCUMENT_ROOT'] ) === 0 ) {
+	$wp_root = __DIR__;
+}
 
-require __DIR__ . '/wp-blog-header.php';
+$wp_load_path = $wp_root . '/wp-load.php';
+if ( ! file_exists( $wp_load_path ) ) {
+	$wp_load_path = __DIR__ . '/wp-load.php';
+}
+require $wp_load_path;
+
+$wp_blog_header_path = ( defined( 'ABSPATH' ) ? ABSPATH : $wp_root . '/' ) . 'wp-blog-header.php';
+if ( ! file_exists( $wp_blog_header_path ) ) {
+	$wp_blog_header_path = __DIR__ . '/wp-blog-header.php';
+}
+require $wp_blog_header_path;
 
 // Redirect non-multisite installations to registration page.
 if ( ! is_multisite() ) {
