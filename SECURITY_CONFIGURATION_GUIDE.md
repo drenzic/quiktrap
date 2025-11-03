@@ -221,13 +221,13 @@ If you encounter issues:
 ## 🎯 Quick Reference
 
 **Security Keys Generator:**
-https://api.wordpress.org/secret-key/1.1/salt/
+<https://api.wordpress.org/secret-key/1.1/salt/>
 
 **WordPress Configuration Documentation:**
-https://developer.wordpress.org/advanced-administration/wordpress/wp-config/
+<https://developer.wordpress.org/advanced-administration/wordpress/wp-config/>
 
 **WordPress Support:**
-https://wordpress.org/support/
+<https://wordpress.org/support/>
 
 ---
 
