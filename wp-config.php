@@ -20,13 +20,13 @@
 
 // ** Database settings - You can get this info from your web host ** //
 /** The name of the database for WordPress */
-define( 'DB_NAME', 'blackstonebc_wp' );
+define( 'DB_NAME', 'Quicktrap' );
 
 /** Database username */
-define( 'DB_USER', 'blackstonebc_wp' );
+define( 'DB_USER', 'blackstonebc' );
 
 /** Database password */
-define( 'DB_PASSWORD', 'password_here' );
+define( 'DB_PASSWORD', 'X659526f@@.' );
 
 /** Database hostname */
 define( 'DB_HOST', 'localhost' );
@@ -48,14 +48,14 @@ define( 'DB_COLLATE', '' );
  *
  * @since 2.6.0
  */
-define( 'AUTH_KEY',         ',/3$SS!XJjUPw_AA%A/L3QVeebMBFRyhnGU|/ED*Gz~o-qk_>2jn+O)OB]av[~d9' );
-define( 'SECURE_AUTH_KEY',  'f<0&j[Vl~<77imPLRZC7;g{va+M9EQUySj$VCquK]qfA{fKmkj+|85v?;g|&`bDl' );
-define( 'LOGGED_IN_KEY',    'rwz$l/NrA6#~;uM@a(/C@fm.#-TtG4h;>w9N:iA9pn!~OdH{:61=}J/5$c,F`lu-' );
-define( 'NONCE_KEY',        '`YPd;ykZ;*6oBUHS uI1JVJ()aTotIX1gut|/?}x3g,>KSS,i@-U`bY4Jw(d {bQ' );
-define( 'AUTH_SALT',        ']Z%e/pXFM7WrC-F`D2%@:IB>AX3}a3^k59*gME/byGP1n2YBw5(B(`u?i+(M6{Y&' );
-define( 'SECURE_AUTH_SALT', '[+z5M|4)eh$KwZ|ldiF>_)v XE*) W^EU8=O7I89*Fdl{_FFfYoQcWEQiZG>&X;E' );
-define( 'LOGGED_IN_SALT',   'Xoe~JS K(3yiw.[MRQP+gbVhE60!&nt!?j+izyqm+Z j$Y6{o(W]oN?25jr5t5_1' );
-define( 'NONCE_SALT',       'g 3jL4KLP~_ beJ2bK;b ;R?LPVZE{gapdP*d&K%V%O^>V@;UIxPIPPt_*ED;>Et' );
+define( 'AUTH_KEY',         'oRUp8U,DhNL~d00@xs(}=3=MBr6i:xzYsxk^[102 h8T@_* S-mF-z&l>.*eo5,2' );
+define( 'SECURE_AUTH_KEY',  '82VG`TX7&hF6-2EhhmTP;=@Dwjjz-#1sv.bF>91ke_c%`uyYwmzs;{!Jd=(w[BTr' );
+define( 'LOGGED_IN_KEY',    ';7z:SGHUM5H+xb/6#.0uY{;BSRxp>Z)|WK_z|YS(-gj-?kE}}p|c /0NLE1{LZ^~' );
+define( 'NONCE_KEY',        '=BY0W%);b3M]+X`DE}Hn5v/f!`0q*4teap:(%x;-LV%GJhV4>q.HPhe!X7:Km5*S' );
+define( 'AUTH_SALT',        '4tA|vRB>uvhgLF r280|N2a#K>A?+O_^4I1pG:QB5N&gc9H}Os%<#:B&}UNcj,.O' );
+define( 'SECURE_AUTH_SALT', '<]-p;*|4*WIhZG=dP9mc5k{SUH4gz%DH+TF*TKt|akoxgV1dc5N+:Fs.:Ssf4X):' );
+define( 'LOGGED_IN_SALT',   '_Ur<GJ%y?P)>$lk9*C1+-*r83)Arm;53Y:M}#q_& 4||t0QzY6CbxWduq:V9D-uy' );
+define( 'NONCE_SALT',       'MCHQ}$SvH^+rCiOwF:lSS0RCK-EhP*qBZOwP?>BEi$!_Oq%h{)|U:otLALk,Pa[Q' );
 
 /**#@-*/
 
@@ -89,7 +89,14 @@ define( 'WP_DEBUG', false );
 
 /* Add any custom values between this line and the "stop editing" line. */
 
+// WordPress Site URLs
+define( 'WP_HOME', 'https://quicktrapca.wpcomstaging.com' );
+define( 'WP_SITEURL', 'https://quicktrapca.wpcomstaging.com' );
 
+// Security Hardening
+define( 'DISALLOW_FILE_EDIT', true );        // Disable theme/plugin editor
+define( 'FORCE_SSL_ADMIN', true );           // Force SSL for admin (requires SSL certificate)
+define( 'WP_AUTO_UPDATE_CORE', 'minor' );    // Auto-update for minor releases
 
 /* That's all, stop editing! Happy publishing. */
 
